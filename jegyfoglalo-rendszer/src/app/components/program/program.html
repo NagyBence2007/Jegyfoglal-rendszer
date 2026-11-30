@@ -1,0 +1,70 @@
+<section class="space-y-8" aria-labelledby="program-title">
+  <div class="border-b border-vigado-gray pb-5">
+    <span
+      class="mb-2 inline-block rounded-md bg-vigado-green px-3 py-1 text-xs font-bold tracking-wider text-white uppercase"
+      >Nyilvános látogatói felület</span
+    >
+    <h1 id="program-title" class="text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
+      Aktuális mozi- és színházműsor
+    </h1>
+    <p class="mt-1 text-sm text-[#444444]">
+      Válasszon előadást és időpontot, majd jelölje ki az ülőhelyeket a teremnézetben.
+    </p>
+  </div>
+
+  @if (programs().length === 0) {
+    <p class="surface-panel text-sm text-[#444444]">Jelenleg nincs elérhető előadás.</p>
+  } @else {
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      @for (program of programs(); track program.movie.movieId) {
+        <article class="flex flex-col overflow-hidden rounded-xl border border-vigado-gray bg-white">
+          <div class="relative h-52 overflow-hidden border-b border-vigado-gray bg-vigado-bg">
+            <img
+              class="h-full w-full object-cover"
+              [src]="program.movie.posterUrl"
+              [alt]="program.movie.title + ' plakátja'"
+              loading="lazy"
+            />
+            <span
+              class="absolute left-3 top-3 rounded bg-vigado-green px-2.5 py-1 text-xs font-bold text-white"
+              >{{ program.movie.type }}</span
+            >
+          </div>
+          <div class="flex flex-1 flex-col gap-4 p-5">
+            <div class="space-y-2">
+              <h2 class="text-lg font-extrabold">{{ program.movie.title }}</h2>
+              <p class="text-sm text-[#444444]">{{ program.movie.description }}</p>
+              <p class="text-xs font-semibold text-[#444444]">
+                {{ program.movie.durationMinutes }} perc
+              </p>
+            </div>
+            <div class="mt-auto space-y-3 border-t border-vigado-gray pt-4">
+              <span class="block text-xs font-bold tracking-wider text-[#444444] uppercase"
+                >Választható időpontok</span
+              >
+              <div class="flex flex-wrap gap-2">
+                @for (showing of program.showings; track showing.id) {
+                  <button
+                    type="button"
+                    class="rounded-lg border px-3 py-2 text-left text-xs transition"
+                    [class.border-vigado-green]="selectedScreeningId() === showing.id"
+                    [class.bg-vigado-green]="selectedScreeningId() === showing.id"
+                    [class.font-bold]="selectedScreeningId() === showing.id"
+                    [class.text-white]="selectedScreeningId() === showing.id"
+                    [class.border-vigado-gray]="selectedScreeningId() !== showing.id"
+                    [class.bg-vigado-bg]="selectedScreeningId() !== showing.id"
+                    [attr.aria-pressed]="selectedScreeningId() === showing.id"
+                    (click)="selectedScreeningChange.emit(showing.id)"
+                  >
+                    <span class="block font-mono">{{ formatDateTime(showing.startsAt) }}</span>
+                    <span class="mt-1 block">{{ showing.venueName }} · {{ showing.hallName }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

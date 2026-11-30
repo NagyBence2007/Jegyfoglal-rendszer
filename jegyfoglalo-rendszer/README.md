@@ -4,13 +4,73 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Start the API and Angular development server together:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. The application automatically reloads when source files change.
+
+## Backend API
+
+The public program, seat map, reservations, and purchases use a shared Node.js API and persistent
+JSON data store. To run only one part, use two separate terminals:
+
+```bash
+npm run start:server
+npm run start:client
+```
+
+The Angular development server forwards `/api` requests to the backend on port `3000`. Data is stored
+in `server/db.json`; missing seats are generated from the hall and sector definitions on the first
+backend start. Use a separate `DATABASE_PATH` for test runs so the demo data is not changed.
+
+The administration section manages venues, halls, numbered seats and sectors, movies and screenings,
+users, seat availability, and sales reports. Seat prices resolve in this order: seat override,
+screening-specific sector override, then the screening base price. Poster uploads support PNG, JPEG,
+WebP, and GIF files up to 4 MB.
+
+Staff sign in with bearer tokens. Admin routes require the `admin` role; the separate `/cashier` page
+and its API require `cashier` or `admin`. Demo accounts from the seed data:
+
+| Role | E-mail | Password |
+| --- | --- | --- |
+| Administrator | `admin@vigado.hu` | `admin123` |
+| Cashier | `penztaros@vigado.hu` | `penztar123` |
+
+Change demo passwords before deployment. In production, set `AUTH_TOKEN_SECRET` to a random secret
+of at least 32 characters. The development server generates a temporary secret if it is not set,
+which invalidates tokens when the server restarts.
+
+Online card purchases use Stripe Checkout. Set test-mode credentials in the server environment; never
+commit them or enter card details into this application:
+
+```powershell
+$env:AUTH_TOKEN_SECRET = "<a random secret of at least 32 characters>"
+$env:STRIPE_SECRET_KEY = "sk_test_..."
+$env:STRIPE_WEBHOOK_SECRET = "whsec_..."
+$env:FRONTEND_ORIGIN = "http://localhost:4200"
+npm start
+```
+
+For local webhook delivery, start Stripe CLI in another terminal:
+
+```bash
+stripe listen --forward-to localhost:3000/api/payments/stripe/webhook
+```
+
+Use the webhook signing secret printed by Stripe CLI as `STRIPE_WEBHOOK_SECRET`. Checkout holds
+selected seats for 31 minutes. Stripe's signed completion, failure, and expiry events update the
+shared order and release seats when payment does not complete. The success return page also verifies
+the Checkout session directly with Stripe. The app never receives or stores card details. A physical
+cashier's cash or POS-terminal payment is recorded as a cashier sale.
+
+Run the backend tests with:
+
+```bash
+npm run test:server
+```
 
 ## Code scaffolding
 

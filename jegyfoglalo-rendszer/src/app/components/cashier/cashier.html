@@ -1,0 +1,317 @@
+<section
+  class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8"
+  aria-labelledby="cashier-title"
+>
+  <header class="flex flex-col gap-3 border-b border-vigado-gray pb-5">
+    <span
+      class="w-fit rounded-md bg-vigado-burgundy px-3 py-1 text-xs font-bold tracking-wider text-white uppercase"
+      >Helyszíni pénztár</span
+    >
+    <h1 id="cashier-title" class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+      Pénztárosi munkafelület
+    </h1>
+    <p class="text-sm text-[#444444]">
+      Bejelentkezve: <strong>{{ user()?.name }}</strong>. A pénztár és a nyilvános oldal közös
+      műsor-, ár- és ülőhelyadatokat használ.
+    </p>
+  </header>
+
+  @if (errorMessage()) {
+    <p
+      class="rounded-lg border border-vigado-burgundy bg-white p-3 text-sm text-vigado-burgundy"
+      role="alert"
+    >
+      {{ errorMessage() }}
+    </p>
+  }
+  @if (successMessage()) {
+    <p
+      class="rounded-lg border border-vigado-green bg-white p-3 text-sm text-vigado-green"
+      role="status"
+    >
+      {{ successMessage() }}
+    </p>
+  }
+
+  @if (overview(); as data) {
+    <div class="grid items-start gap-6 lg:grid-cols-12">
+      <section
+        class="surface-panel space-y-5 lg:col-span-7"
+        aria-labelledby="screening-selection-title"
+      >
+        <div>
+          <h2 id="screening-selection-title" class="text-lg font-extrabold">
+            Előadás kiválasztása
+          </h2>
+          <p class="text-sm text-[#444444]">Szűrjön helyszín, terem vagy műsor szerint.</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <label class="space-y-1 text-xs font-bold">
+            Helyszín
+            <select
+              class="admin-control"
+              [(ngModel)]="venueFilterId"
+              (ngModelChange)="onVenueChange()"
+              name="venueFilter"
+            >
+              <option [ngValue]="0">Minden helyszín</option>
+              @for (venue of data.venues; track venue.id) {
+                <option [ngValue]="venue.id">{{ venue.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="space-y-1 text-xs font-bold">
+            Terem
+            <select
+              class="admin-control"
+              [(ngModel)]="hallFilterId"
+              (ngModelChange)="onOtherFilterChange()"
+              name="hallFilter"
+            >
+              <option [ngValue]="0">Minden terem</option>
+              @for (hall of halls(); track hall.id) {
+                <option [ngValue]="hall.id">{{ hall.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="space-y-1 text-xs font-bold">
+            Film / előadás
+            <select
+              class="admin-control"
+              [(ngModel)]="movieFilterId"
+              (ngModelChange)="onOtherFilterChange()"
+              name="movieFilter"
+            >
+              <option [ngValue]="0">Minden műsor</option>
+              @for (movie of data.movies; track movie.id) {
+                <option [ngValue]="movie.id">{{ movie.title }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <label class="block space-y-1 text-xs font-bold">
+          Előadás és időpont
+          <select
+            class="admin-control"
+            [ngModel]="screeningId"
+            (ngModelChange)="selectScreening($event)"
+            name="screeningChoice"
+          >
+            <option [ngValue]="0">Válasszon előadást</option>
+            @for (screening of screenings(); track screening.id) {
+              <option [ngValue]="screening.id">
+                {{ formatDateTime(screening.startsAt) }} · {{ screening.title }} ·
+                {{ screening.venueName }} · {{ screening.hallName }}
+              </option>
+            }
+          </select>
+        </label>
+
+        @if (selectedScreening(); as screening) {
+          <div class="rounded-lg border border-vigado-gray bg-vigado-bg p-3 text-sm">
+            <strong>{{ screening.title }}</strong>
+            <span class="block text-xs text-[#444444]">
+              {{ screening.venueName }} · {{ screening.hallName }} ·
+              {{ formatDateTime(screening.startsAt) }}
+            </span>
+          </div>
+        }
+
+        <div class="surface-inset space-y-4 bg-vigado-bg" aria-label="Ülőhelyválasztó">
+          <div
+            class="rounded border border-vigado-gray bg-white px-3 py-1 text-center text-xs font-bold"
+          >
+            VÁSZON / SZÍNPAD
+          </div>
+          @if (seatMap().length > 0) {
+            <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
+              @for (seat of seatMap(); track seat.id) {
+                <button
+                  type="button"
+                  class="flex min-h-14 flex-col items-center justify-center rounded border px-1 py-1 text-center text-[11px] leading-tight disabled:cursor-not-allowed"
+                  [class.border-vigado-green]="seat.status === 'free'"
+                  [class.bg-white]="seat.status === 'free' && !selectedSeatIds().includes(seat.id)"
+                  [class.text-vigado-green]="
+                    seat.status === 'free' && !selectedSeatIds().includes(seat.id)
+                  "
+                  [class.bg-vigado-green]="selectedSeatIds().includes(seat.id)"
+                  [class.text-white]="selectedSeatIds().includes(seat.id) || seat.status === 'sold'"
+                  [class.border-vigado-burgundy]="
+                    seat.status === 'reserved' || seat.status === 'sold'
+                  "
+                  [class.bg-vigado-burgundy]="seat.status === 'sold'"
+                  [class.text-vigado-burgundy]="seat.status === 'reserved'"
+                  [class.border-vigado-gray]="seat.status === 'blocked'"
+                  [class.bg-vigado-gray]="seat.status === 'blocked'"
+                  [disabled]="seat.status !== 'free' || busy()"
+                  [attr.aria-pressed]="selectedSeatIds().includes(seat.id)"
+                  [attr.aria-label]="
+                    seat.label + ', ' + seatStatusLabel(seat) + ', ' + formatPrice(seat.price)
+                  "
+                  (click)="toggleSeat(seat)"
+                >
+                  <strong>{{ seat.label }}</strong>
+                  <span>{{ seatStatusMark(seat) }} · {{ formatPrice(seat.price) }}</span>
+                </button>
+              }
+            </div>
+            <p class="text-xs text-[#444444]">
+              SZ = szabad · ✓ = kiválasztva · F = foglalt · E = eladott · × = letiltott
+            </p>
+          } @else {
+            <p class="text-sm text-[#444444]">
+              Válasszon olyan előadást, amelyhez van ülőhelytérkép.
+            </p>
+          }
+        </div>
+      </section>
+
+      <div class="space-y-6 lg:col-span-5">
+        <section class="surface-panel space-y-4" aria-labelledby="cashier-sale-title">
+          <div>
+            <h2 id="cashier-sale-title" class="text-lg font-extrabold">
+              Helyszíni foglalás / jegyeladás
+            </h2>
+            <p class="text-sm text-[#444444]">
+              A székár, szektorár, majd alapár sorrendje érvényes.
+            </p>
+          </div>
+          <div class="space-y-2 rounded-lg border border-vigado-gray bg-vigado-bg p-3">
+            @for (seat of selectedSeats(); track seat.id) {
+              <div class="flex items-center justify-between gap-3 text-sm">
+                <span>{{ seat.label }} · {{ seat.sectorName }}</span>
+                <strong class="font-mono">{{ formatPrice(seat.price) }}</strong>
+              </div>
+            } @empty {
+              <p class="text-sm text-[#444444]">Válasszon legalább egy szabad széket.</p>
+            }
+            <div
+              class="flex justify-between border-t border-vigado-gray pt-2 text-sm font-extrabold"
+            >
+              <span>Végösszeg</span>
+              <span class="font-mono">{{ formatPrice(total()) }}</span>
+            </div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="space-y-1 text-xs font-bold">
+              Vevő neve
+              <input
+                class="admin-control"
+                [(ngModel)]="customerName"
+                name="customerName"
+                maxlength="100"
+                autocomplete="name"
+                required
+              />
+            </label>
+            <label class="space-y-1 text-xs font-bold">
+              E-mail (nem kötelező)
+              <input
+                class="admin-control"
+                [(ngModel)]="customerEmail"
+                name="customerEmail"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+              />
+            </label>
+          </div>
+          <label class="block space-y-1 text-xs font-bold">
+            Fizetési mód
+            <select class="admin-control" [(ngModel)]="paymentMethod" name="paymentMethod">
+              <option value="cash">Készpénz</option>
+              <option value="card">Bankkártya a pénztárban (POS)</option>
+            </select>
+          </label>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              class="rounded-lg bg-vigado-green px-4 py-3 text-sm font-extrabold text-white disabled:opacity-50"
+              [disabled]="busy() || selectedSeats().length === 0 || !customerName.trim()"
+              (click)="sellSeats()"
+            >
+              Jegyeladás
+            </button>
+            <button
+              type="button"
+              class="rounded-lg bg-vigado-burgundy px-4 py-3 text-sm font-extrabold text-white disabled:opacity-50"
+              [disabled]="busy() || selectedSeats().length === 0 || !customerName.trim()"
+              (click)="reserveSeats()"
+            >
+              Foglalás rögzítése
+            </button>
+          </div>
+        </section>
+
+        <section class="surface-panel space-y-4" aria-labelledby="reservation-issue-title">
+          <div>
+            <h2 id="reservation-issue-title" class="text-lg font-extrabold">
+              Jegykiadás foglaláshoz
+            </h2>
+            <p class="text-sm text-[#444444]">Adja meg az aktív foglalás azonosítóját.</p>
+          </div>
+          <form class="flex gap-2" (ngSubmit)="searchReservation()">
+            <label class="sr-only" for="reservation-code">Foglalási azonosító</label>
+            <input
+              id="reservation-code"
+              class="min-w-0 flex-1 rounded-lg border border-vigado-gray bg-white px-3 py-2.5 font-mono text-sm"
+              [(ngModel)]="reservationCode"
+              name="reservationCode"
+              placeholder="FOG-2026-0001"
+              required
+            />
+            <button
+              type="submit"
+              class="rounded-lg bg-[#111111] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50"
+              [disabled]="busy() || !reservationCode.trim()"
+            >
+              Keresés
+            </button>
+          </form>
+
+          @if (selectedReservation(); as result) {
+            <div class="space-y-3 rounded-lg border border-vigado-gray bg-vigado-bg p-4 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="font-mono text-vigado-burgundy">{{
+                  result.reservation.reservationCode
+                }}</strong>
+                <span class="text-xs font-bold">{{ result.reservation.customerName }}</span>
+              </div>
+              <p>
+                <strong>{{ result.screening.title }}</strong> ·
+                {{ formatDateTime(result.screening.startsAt) }}
+              </p>
+              <p class="text-xs text-[#444444]">
+                {{ result.screening.venueName }} · {{ result.screening.hallName }} ·
+              </p>
+              <p>
+                Székek:
+                <strong>
+                  @for (seat of result.seats; track seat.id; let last = $last) {
+                    {{ seat.label }}{{ last ? '' : ', ' }}
+                  }
+                </strong>
+              </p>
+              <p class="font-mono font-extrabold">{{ formatPrice(reservationTotal()) }}</p>
+              <button
+                type="button"
+                class="w-full rounded-lg bg-vigado-burgundy px-4 py-2.5 font-extrabold text-white disabled:opacity-50"
+                [disabled]="busy()"
+                (click)="issueReservation()"
+              >
+                Jegy kiadása a kiválasztott fizetési móddal
+              </button>
+            </div>
+          }
+        </section>
+      </div>
+    </div>
+  }
+
+  @if (busy()) {
+    <p class="text-sm font-semibold text-vigado-green" role="status">
+      A pénztári kérés feldolgozása…
+    </p>
+  }
+</section>

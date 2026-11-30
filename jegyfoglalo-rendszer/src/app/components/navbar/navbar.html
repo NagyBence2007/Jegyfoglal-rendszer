@@ -1,0 +1,113 @@
+<header class="sticky top-0 z-50 border-b border-vigado-gray bg-white/95 backdrop-blur">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-4 sm:justify-start">
+      <a routerLink="/" class="flex shrink-0 items-center gap-3">
+        <span
+          class="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-vigado-burgundy bg-vigado-green text-xl font-black text-white"
+          aria-hidden="true"
+          >V</span
+        >
+        <span>
+          <strong
+            class="block text-base leading-none font-extrabold tracking-tight text-vigado-green sm:text-lg"
+            >KISÚJSZÁLLÁSI VIGADÓ</strong
+          >
+          <span class="mt-1 block text-xs font-semibold text-vigado-burgundy"
+            >Jegyfoglaló és jegyértékesítő rendszer</span
+          >
+        </span>
+      </a>
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-vigado-gray bg-vigado-bg px-3 py-1.5 text-xs font-semibold"
+      >
+        <span class="h-2 w-2 rounded-full bg-vigado-green"></span>
+        Vigadó Nagyterem · Kossuth tér 1.
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <nav
+        aria-label="Fő nézetek"
+        class="flex gap-2 overflow-x-auto pb-1 text-xs font-bold sm:text-sm lg:pb-0"
+      >
+        <a
+          routerLink="/"
+          class="shrink-0 rounded-lg bg-vigado-green px-4 py-2 text-white transition hover:opacity-90"
+          >Látogatói felület</a
+        >
+        @if (user(); as currentUser) {
+          <a
+            routerLink="/cashier"
+            class="shrink-0 rounded-lg bg-vigado-burgundy px-4 py-2 text-white transition hover:opacity-90"
+            >Pénztár</a
+          >
+          @if (currentUser.role === 'admin') {
+            <a
+              routerLink="/admin"
+              class="shrink-0 rounded-lg border border-vigado-gray bg-vigado-bg px-4 py-2 text-[#111111] transition hover:border-[#111111]"
+              >Adminisztráció</a
+            >
+          }
+        }
+      </nav>
+
+      @if (user(); as currentUser) {
+        <div class="flex items-center justify-between gap-3 text-xs sm:justify-end">
+          <span class="font-semibold"
+            >{{ currentUser.name }} ·
+            {{ currentUser.role === 'admin' ? 'Adminisztrátor' : 'Pénztáros' }}</span
+          >
+          <button
+            type="button"
+            class="rounded-lg border border-vigado-gray px-3 py-2 font-bold hover:bg-vigado-bg"
+            (click)="logout()"
+          >
+            Kilépés
+          </button>
+        </div>
+      } @else {
+        <form
+          class="grid grid-cols-2 gap-2 sm:flex sm:items-center"
+          [formGroup]="loginForm"
+          (ngSubmit)="login()"
+          aria-label="Adminisztrátori vagy pénztárosi belépés"
+        >
+          <label class="sr-only" for="staff-email">E-mail-cím</label>
+          <input
+            id="staff-email"
+            formControlName="email"
+            type="email"
+            autocomplete="username"
+            placeholder="E-mail-cím"
+            class="min-w-0 rounded-lg border border-vigado-gray bg-white px-3 py-2 text-xs"
+            required
+          />
+          <label class="sr-only" for="staff-password">Jelszó</label>
+          <input
+            id="staff-password"
+            formControlName="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Jelszó"
+            class="min-w-0 rounded-lg border border-vigado-gray bg-white px-3 py-2 text-xs"
+            required
+          />
+          <button
+            type="submit"
+            class="col-span-2 rounded-lg bg-[#111111] px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:col-span-1"
+            [disabled]="loginForm.invalid || busy()"
+          >
+            {{ busy() ? 'Belépés…' : 'Személyzeti belépés' }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+  @if (errorMessage()) {
+    <p class="mx-auto max-w-7xl px-4 pb-3 text-sm text-vigado-burgundy" role="alert">
+      {{ errorMessage() }}
+    </p>
+  }
+</header>

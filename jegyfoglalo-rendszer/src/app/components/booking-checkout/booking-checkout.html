@@ -1,0 +1,184 @@
+<section
+  class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12"
+  aria-labelledby="checkout-title"
+>
+  <div class="surface-muted space-y-5 lg:col-span-7">
+    <div class="flex items-center justify-between gap-3 border-b border-vigado-gray pb-3">
+      <div>
+        <span class="text-xs font-bold tracking-wider text-vigado-green uppercase"
+          >Foglalás összesítése</span
+        >
+        <h2 id="checkout-title" class="mt-1 text-lg font-extrabold">Kiválasztott ülőhelyek</h2>
+      </div>
+      <span
+        class="shrink-0 rounded bg-vigado-green px-2.5 py-1 font-mono text-xs font-bold text-white"
+        >{{ selectedSeats().length }} szék</span
+      >
+    </div>
+
+    @if (selectedSeats().length > 0) {
+      <ul class="space-y-3">
+        @for (seat of selectedSeats(); track seat.id) {
+          <li
+            class="flex items-center justify-between gap-3 rounded-lg border border-vigado-gray bg-white p-3.5"
+          >
+            <div>
+              <strong class="block text-sm">{{ seat.label }}</strong>
+              <span class="text-xs text-[#444444]">{{ seat.sectorName }}</span>
+            </div>
+            <span class="shrink-0 font-mono text-sm font-extrabold">{{
+              formatPrice(seat.price)
+            }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p
+        class="rounded-lg border border-dashed border-vigado-gray bg-white p-5 text-sm text-[#444444]"
+      >
+        Még nem választott ülőhelyet. Válasszon szabad széket a teremnézetben.
+      </p>
+    }
+
+    <div class="flex items-center justify-between border-t border-vigado-gray pt-4">
+      <span class="text-sm font-bold">Fizetendő végösszeg:</span>
+      <span class="font-mono text-2xl font-extrabold" aria-live="polite">{{
+        formatPrice(total())
+      }}</span>
+    </div>
+
+    <form class="space-y-4" (submit)="$event.preventDefault()">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="space-y-1 text-xs font-bold">
+          Név
+          <input
+            name="customerName"
+            [(ngModel)]="customerName"
+            required
+            maxlength="100"
+            autocomplete="name"
+            class="w-full rounded-lg border border-vigado-gray bg-white px-3 py-2.5 text-sm font-normal"
+          />
+        </label>
+        <label class="space-y-1 text-xs font-bold">
+          E-mail-cím
+          <input
+            name="customerEmail"
+            [(ngModel)]="customerEmail"
+            required
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            class="w-full rounded-lg border border-vigado-gray bg-white px-3 py-2.5 text-sm font-normal"
+          />
+        </label>
+      </div>
+
+      <p class="text-xs text-[#444444]">
+        A bankkártyás fizetés biztonságos Stripe Checkout oldalon történik; a rendszer
+        bankkártyaadatot nem kér és nem tárol.
+      </p>
+
+      <div class="grid gap-2.5 sm:grid-cols-2">
+        <button
+          type="button"
+          class="rounded-lg bg-vigado-green px-4 py-3 text-sm font-extrabold text-white transition hover:bg-vigado-green/90 disabled:cursor-not-allowed disabled:opacity-50"
+          [disabled]="selectedSeats().length === 0 || busy()"
+          (click)="submitPurchase()"
+        >
+          Tovább a biztonságos fizetéshez
+        </button>
+        <button
+          type="button"
+          class="rounded-lg bg-vigado-burgundy px-4 py-3 text-sm font-extrabold text-white transition hover:bg-vigado-burgundy/90 disabled:cursor-not-allowed disabled:opacity-50"
+          [disabled]="selectedSeats().length === 0 || busy()"
+          (click)="submitReservation()"
+        >
+          Foglalás rögzítése
+        </button>
+      </div>
+    </form>
+
+    @if (busy()) {
+      <p class="text-sm font-semibold text-vigado-green" role="status">A kérés feldolgozása…</p>
+    }
+    @if (errorMessage()) {
+      <p
+        class="rounded-lg border border-vigado-burgundy p-3 text-sm text-vigado-burgundy"
+        role="alert"
+      >
+        {{ errorMessage() }}
+      </p>
+    }
+  </div>
+
+  <div class="space-y-4 lg:col-span-5">
+    @if (confirmation(); as result) {
+      <article
+        class="surface-panel space-y-3 border-2"
+        [class.border-vigado-green]="
+          result.kind === 'reservation' || result.paymentStatus === 'success'
+        "
+        [class.border-vigado-burgundy]="
+          result.kind === 'purchase' && result.paymentStatus !== 'success'
+        "
+        aria-live="polite"
+      >
+        @if (result.kind === 'reservation') {
+          <span
+            class="inline-block rounded bg-vigado-burgundy px-2 py-1 text-xs font-bold text-white"
+          >
+            Foglalás rögzítve
+          </span>
+          <p class="font-mono font-extrabold text-vigado-burgundy">
+            {{ result.reservationCode }}
+          </p>
+        } @else {
+          <span
+            class="inline-block rounded px-2 py-1 text-xs font-bold text-white"
+            [class.bg-vigado-green]="result.paymentStatus === 'success'"
+            [class.bg-vigado-burgundy]="result.paymentStatus !== 'success'"
+          >
+            {{
+              result.paymentStatus === 'success' ? 'Jegyvásárlás sikeres' : 'A fizetés nem sikerült'
+            }}
+          </span>
+          <p class="text-sm">{{ result.paymentMessage }}</p>
+          @if (result.tickets.length > 0) {
+            <div class="space-y-1">
+              <strong class="text-xs">Kiállított jegyek</strong>
+              @for (ticket of result.tickets; track ticket.ticketCode) {
+                <p class="font-mono text-sm font-bold text-vigado-green">
+                  {{ ticket.ticketCode }}
+                </p>
+              }
+            </div>
+          }
+        }
+        <p class="text-sm font-bold">
+          {{ result.screening.title }} · {{ result.screening.hallName }}
+        </p>
+        <p class="text-xs text-[#444444]">
+          {{ result.screening.venueName }} · {{ formatDateTime(result.screening.startsAt) }}
+        </p>
+        <p class="text-xs">
+          Székek:
+          <strong>{{ seatLabels(result.seats) }}</strong>
+        </p>
+      </article>
+    } @else {
+      <article class="surface-panel space-y-2 text-sm">
+        <h3 class="font-extrabold">Foglalás vagy jegyvásárlás</h3>
+        <p class="text-[#444444]">
+          A végösszeg és a kiválasztott ülőhelyek a Stripe Checkout oldalra lépés előtt
+          ellenőrizhetők. A fizetés visszaigazolása után a rendszer automatikusan kiállítja a
+          jegyeket.
+        </p>
+      </article>
+    }
+    <p class="rounded-lg border-l-4 border-vigado-burgundy bg-vigado-bg p-3 text-xs text-[#444444]">
+      Sikertelen, megszakított vagy lejárt fizetéskor a fizetéshez ideiglenesen zárolt helyek
+      felszabadulnak; bankkártyaadatot a rendszer nem kér és nem tárol.
+    </p>
+  </div>
+</section>

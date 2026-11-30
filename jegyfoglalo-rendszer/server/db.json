@@ -37,15 +37,62 @@
     }
   ],
   "sectors": [
-    { "id": 1, "hallId": 1, "name": "Elsők", "rowFrom": 1, "rowTo": 2, "priceCategory": "standard" },
-    { "id": 2, "hallId": 1, "name": "Közép", "rowFrom": 3, "rowTo": 4, "priceCategory": "premium" },
-    { "id": 3, "hallId": 1, "name": "Hátsó", "rowFrom": 5, "rowTo": 6, "priceCategory": "standard" },
-    { "id": 4, "hallId": 2, "name": "Kamara", "rowFrom": 1, "rowTo": 4, "priceCategory": "standard" },
-    { "id": 5, "hallId": 3, "name": "Kert", "rowFrom": 1, "rowTo": 5, "priceCategory": "standard" }
+    {
+      "id": 1,
+      "hallId": 1,
+      "name": "Elsők",
+      "rowFrom": 1,
+      "rowTo": 2,
+      "priceCategory": "standard"
+    },
+    {
+      "id": 2,
+      "hallId": 1,
+      "name": "Közép",
+      "rowFrom": 3,
+      "rowTo": 4,
+      "priceCategory": "premium"
+    },
+    {
+      "id": 3,
+      "hallId": 1,
+      "name": "Hátsó",
+      "rowFrom": 5,
+      "rowTo": 6,
+      "priceCategory": "standard"
+    },
+    {
+      "id": 4,
+      "hallId": 2,
+      "name": "Kamara",
+      "rowFrom": 1,
+      "rowTo": 4,
+      "priceCategory": "standard"
+    },
+    {
+      "id": 5,
+      "hallId": 3,
+      "name": "Kert",
+      "rowFrom": 1,
+      "rowTo": 5,
+      "priceCategory": "standard"
+    }
   ],
   "prices": [
-    { "id": 1, "priceCategory": "standard", "label": "Normál", "amount": 1800, "currency": "HUF" },
-    { "id": 2, "priceCategory": "premium", "label": "Prémium", "amount": 2400, "currency": "HUF" }
+    {
+      "id": 1,
+      "priceCategory": "standard",
+      "label": "Normál",
+      "amount": 1800,
+      "currency": "HUF"
+    },
+    {
+      "id": 2,
+      "priceCategory": "premium",
+      "label": "Prémium",
+      "amount": 2400,
+      "currency": "HUF"
+    }
   ],
   "movies": [
     {
@@ -77,27 +124,2224 @@
     }
   ],
   "screenings": [
-    { "id": 1, "movieId": 1, "hallId": 1, "startsAt": "2026-12-05T17:00:00", "active": true },
-    { "id": 2, "movieId": 1, "hallId": 1, "startsAt": "2026-12-05T19:30:00", "active": true },
-    { "id": 3, "movieId": 2, "hallId": 2, "startsAt": "2026-12-06T18:00:00", "active": true },
-    { "id": 4, "movieId": 3, "hallId": 1, "startsAt": "2026-12-12T19:00:00", "active": true },
-    { "id": 5, "movieId": 2, "hallId": 3, "startsAt": "2026-12-13T20:00:00", "active": true }
+    {
+      "id": 1,
+      "movieId": 1,
+      "hallId": 1,
+      "startsAt": "2026-12-05T17:00:00",
+      "active": true,
+      "basePrice": 1800
+    },
+    {
+      "id": 2,
+      "movieId": 1,
+      "hallId": 1,
+      "startsAt": "2026-12-05T19:30:00",
+      "active": true,
+      "basePrice": 1800
+    },
+    {
+      "id": 3,
+      "movieId": 2,
+      "hallId": 2,
+      "startsAt": "2026-12-06T18:00:00",
+      "active": true,
+      "basePrice": 1800
+    },
+    {
+      "id": 4,
+      "movieId": 3,
+      "hallId": 1,
+      "startsAt": "2026-12-12T19:00:00",
+      "active": true,
+      "basePrice": 1800
+    },
+    {
+      "id": 5,
+      "movieId": 2,
+      "hallId": 3,
+      "startsAt": "2026-12-13T20:00:00",
+      "active": true,
+      "basePrice": 1800
+    }
   ],
   "seats": [
-    { "id": 1, "screeningId": 1, "sectorId": 1, "row": 1, "number": 1, "status": "free" },
-    { "id": 2, "screeningId": 1, "sectorId": 1, "row": 1, "number": 2, "status": "free" },
-    { "id": 3, "screeningId": 1, "sectorId": 1, "row": 1, "number": 3, "status": "reserved" },
-    { "id": 4, "screeningId": 1, "sectorId": 1, "row": 1, "number": 4, "status": "sold" },
-    { "id": 5, "screeningId": 1, "sectorId": 1, "row": 1, "number": 5, "status": "blocked" },
-    { "id": 6, "screeningId": 1, "sectorId": 2, "row": 3, "number": 1, "status": "free" },
-    { "id": 7, "screeningId": 1, "sectorId": 2, "row": 3, "number": 2, "status": "free" },
-    { "id": 8, "screeningId": 1, "sectorId": 2, "row": 3, "number": 3, "status": "sold" },
-    { "id": 9, "screeningId": 1, "sectorId": 2, "row": 4, "number": 1, "status": "free" },
-    { "id": 10, "screeningId": 1, "sectorId": 2, "row": 4, "number": 2, "status": "free" },
-    { "id": 11, "screeningId": 3, "sectorId": 4, "row": 1, "number": 1, "status": "free" },
-    { "id": 12, "screeningId": 3, "sectorId": 4, "row": 1, "number": 2, "status": "free" },
-    { "id": 13, "screeningId": 3, "sectorId": 4, "row": 1, "number": 3, "status": "free" },
-    { "id": 14, "screeningId": 3, "sectorId": 4, "row": 2, "number": 1, "status": "reserved" }
+    {
+      "id": 1,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 2,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 3,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 3,
+      "status": "reserved"
+    },
+    {
+      "id": 4,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 4,
+      "status": "sold"
+    },
+    {
+      "id": 5,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 5,
+      "status": "blocked"
+    },
+    {
+      "id": 6,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 7,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 8,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 3,
+      "status": "sold"
+    },
+    {
+      "id": 9,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 10,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 11,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 12,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 13,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 14,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 1,
+      "status": "reserved"
+    },
+    {
+      "id": 15,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 16,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 17,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 18,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 19,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 1,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 20,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 21,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 22,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 23,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 24,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 25,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 26,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 27,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 28,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 29,
+      "screeningId": 1,
+      "sectorId": 1,
+      "row": 2,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 30,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 31,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 32,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 33,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 34,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 35,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 36,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 3,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 37,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 38,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 39,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 40,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 41,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 42,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 43,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 44,
+      "screeningId": 1,
+      "sectorId": 2,
+      "row": 4,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 45,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 46,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 2,
+      "status": "reserved"
+    },
+    {
+      "id": 47,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 48,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 4,
+      "status": "reserved"
+    },
+    {
+      "id": 49,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 50,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 51,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 52,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 53,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 54,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 5,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 55,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 56,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 57,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 3,
+      "status": "reserved"
+    },
+    {
+      "id": 58,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 59,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 60,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 61,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 62,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 63,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 64,
+      "screeningId": 1,
+      "sectorId": 3,
+      "row": 6,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 65,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 66,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 67,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 68,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 69,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 70,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 71,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 72,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 73,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 74,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 1,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 75,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 76,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 77,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 78,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 79,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 80,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 81,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 82,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 83,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 84,
+      "screeningId": 2,
+      "sectorId": 1,
+      "row": 2,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 85,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 86,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 87,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 88,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 89,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 90,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 91,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 92,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 93,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 94,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 3,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 95,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 96,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 97,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 98,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 99,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 100,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 101,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 102,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 103,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 104,
+      "screeningId": 2,
+      "sectorId": 2,
+      "row": 4,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 105,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 106,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 107,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 108,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 109,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 110,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 111,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 112,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 113,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 114,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 5,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 115,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 116,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 117,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 118,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 119,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 120,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 121,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 122,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 123,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 124,
+      "screeningId": 2,
+      "sectorId": 3,
+      "row": 6,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 125,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 126,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 127,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 128,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 129,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 1,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 130,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 131,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 3,
+      "status": "sold"
+    },
+    {
+      "id": 132,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 133,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 134,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 135,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 136,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 2,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 137,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 138,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 139,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 140,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 141,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 142,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 143,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 144,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 3,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 145,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 146,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 147,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 148,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 4,
+      "status": "sold"
+    },
+    {
+      "id": 149,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 150,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 151,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 152,
+      "screeningId": 3,
+      "sectorId": 4,
+      "row": 4,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 153,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 154,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 155,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 156,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 157,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 158,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 159,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 160,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 161,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 162,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 1,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 163,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 164,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 165,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 166,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 167,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 168,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 169,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 170,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 171,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 172,
+      "screeningId": 4,
+      "sectorId": 1,
+      "row": 2,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 173,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 174,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 175,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 176,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 177,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 178,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 179,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 180,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 181,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 182,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 3,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 183,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 184,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 185,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 186,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 187,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 188,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 189,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 190,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 191,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 192,
+      "screeningId": 4,
+      "sectorId": 2,
+      "row": 4,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 193,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 194,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 195,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 196,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 197,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 198,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 199,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 200,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 201,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 202,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 5,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 203,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 204,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 205,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 206,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 207,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 208,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 209,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 210,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 211,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 212,
+      "screeningId": 4,
+      "sectorId": 3,
+      "row": 6,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 213,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 214,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 215,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 216,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 217,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 218,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 219,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 220,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 221,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 222,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 223,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 11,
+      "status": "free"
+    },
+    {
+      "id": 224,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 1,
+      "number": 12,
+      "status": "free"
+    },
+    {
+      "id": 225,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 226,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 227,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 228,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 229,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 230,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 231,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 232,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 233,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 234,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 235,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 11,
+      "status": "free"
+    },
+    {
+      "id": 236,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 2,
+      "number": 12,
+      "status": "free"
+    },
+    {
+      "id": 237,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 238,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 239,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 240,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 241,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 242,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 243,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 244,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 245,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 246,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 247,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 11,
+      "status": "free"
+    },
+    {
+      "id": 248,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 3,
+      "number": 12,
+      "status": "free"
+    },
+    {
+      "id": 249,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 250,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 251,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 252,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 253,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 254,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 255,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 256,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 257,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 258,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 259,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 11,
+      "status": "free"
+    },
+    {
+      "id": 260,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 4,
+      "number": 12,
+      "status": "free"
+    },
+    {
+      "id": 261,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 1,
+      "status": "free"
+    },
+    {
+      "id": 262,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 2,
+      "status": "free"
+    },
+    {
+      "id": 263,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 3,
+      "status": "free"
+    },
+    {
+      "id": 264,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 4,
+      "status": "free"
+    },
+    {
+      "id": 265,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 5,
+      "status": "free"
+    },
+    {
+      "id": 266,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 6,
+      "status": "free"
+    },
+    {
+      "id": 267,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 7,
+      "status": "free"
+    },
+    {
+      "id": 268,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 8,
+      "status": "free"
+    },
+    {
+      "id": 269,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 9,
+      "status": "free"
+    },
+    {
+      "id": 270,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 10,
+      "status": "free"
+    },
+    {
+      "id": 271,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 11,
+      "status": "free"
+    },
+    {
+      "id": 272,
+      "screeningId": 5,
+      "sectorId": 5,
+      "row": 5,
+      "number": 12,
+      "status": "free"
+    }
   ],
   "users": [
     {
@@ -127,7 +2371,9 @@
       "id": 1,
       "reservationCode": "FOG-2026-0001",
       "screeningId": 1,
-      "seatIds": [3],
+      "seatIds": [
+        3
+      ],
       "userId": 3,
       "customerName": "Látogató Lajos",
       "customerEmail": "lajos@example.com",
@@ -139,13 +2385,31 @@
       "id": 2,
       "reservationCode": "FOG-2026-0002",
       "screeningId": 3,
-      "seatIds": [14],
+      "seatIds": [
+        14
+      ],
       "userId": 2,
       "customerName": "Kovács Béla",
       "customerEmail": null,
       "channel": "cashier",
       "status": "active",
       "createdAt": "2026-11-21T14:40:00"
+    },
+    {
+      "id": 3,
+      "reservationCode": "FOG-2026-0003",
+      "screeningId": 1,
+      "seatIds": [
+        46,
+        57,
+        48
+      ],
+      "userId": null,
+      "customerName": "Amadeus Boxy Edward",
+      "customerEmail": "test@asd.com",
+      "channel": "online",
+      "status": "active",
+      "createdAt": "2026-11-30T21:55:29.099Z"
     }
   ],
   "payments": [
@@ -170,13 +2434,25 @@
       "status": "failed",
       "message": "A kártya elutasítva",
       "createdAt": "2026-11-22T16:20:00"
+    },
+    {
+      "id": 3,
+      "paymentCode": "PAY-2026-0003",
+      "orderId": 3,
+      "amount": 3600,
+      "currency": "HUF",
+      "status": "success",
+      "message": "Sikeres tesztfizetés.",
+      "createdAt": "2026-11-30T20:49:38.155Z"
     }
   ],
   "orders": [
     {
       "id": 1,
       "screeningId": 1,
-      "seatIds": [4],
+      "seatIds": [
+        4
+      ],
       "userId": 3,
       "totalAmount": 1800,
       "currency": "HUF",
@@ -187,13 +2463,29 @@
     {
       "id": 2,
       "screeningId": 1,
-      "seatIds": [8],
+      "seatIds": [
+        8
+      ],
       "userId": 3,
       "totalAmount": 2400,
       "currency": "HUF",
       "channel": "online",
       "status": "payment_failed",
       "createdAt": "2026-11-22T16:19:00"
+    },
+    {
+      "id": 3,
+      "screeningId": 3,
+      "seatIds": [
+        131,
+        148
+      ],
+      "userId": null,
+      "totalAmount": 3600,
+      "currency": "HUF",
+      "channel": "online",
+      "status": "paid",
+      "createdAt": "2026-11-30T20:49:38.155Z"
     }
   ],
   "tickets": [
@@ -205,6 +2497,41 @@
       "seatId": 4,
       "price": 1800,
       "issuedAt": "2026-11-22T16:05:00"
+    },
+    {
+      "id": 2,
+      "ticketCode": "JEGY-2026-0002",
+      "orderId": 3,
+      "screeningId": 3,
+      "seatId": 131,
+      "price": 1800,
+      "issuedAt": "2026-11-30T20:49:38.155Z"
+    },
+    {
+      "id": 3,
+      "ticketCode": "JEGY-2026-0002",
+      "orderId": 3,
+      "screeningId": 3,
+      "seatId": 148,
+      "price": 1800,
+      "issuedAt": "2026-11-30T20:49:38.155Z"
+    }
+  ],
+  "sectorPrices": [
+    {
+      "screeningId": 1,
+      "sectorId": 2,
+      "amount": 2400
+    },
+    {
+      "screeningId": 2,
+      "sectorId": 2,
+      "amount": 2400
+    },
+    {
+      "screeningId": 4,
+      "sectorId": 2,
+      "amount": 2400
     }
   ]
 }

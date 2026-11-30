@@ -3,10 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node server/dev.mjs",
+    "start:client": "ng serve",
+    "start:server": "node server/api.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:server": "node --test server/*.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
@@ -24,8 +27,11 @@
     "@angular/build": "^21.2.23",
     "@angular/cli": "^21.2.23",
     "@angular/compiler-cli": "^21.2.0",
+    "@tailwindcss/postcss": "^4.1.12",
     "jsdom": "^28.0.0",
+    "postcss": "^8.5.3",
     "prettier": "^3.8.1",
+    "tailwindcss": "^4.1.12",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

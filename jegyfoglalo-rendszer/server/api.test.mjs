@@ -477,6 +477,47 @@ test('applies seat, sector, then screening price overrides', async () => {
   assert.equal(clearedMap.seats.find((seat) => seat.label === 'A2').price, 2200);
 });
 
+test('creates a sector by reallocating overlapping rows and preserves split-sector prices', async () => {
+  const priceUpdate = await apiRequest('/admin/screenings/3/prices', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      basePrice: 1800,
+      sectorPrices: [{ sectorId: 4, amount: 2300 }],
+      seatPrices: [],
+    }),
+  });
+  assert.equal(priceUpdate.status, 200);
+
+  const { response } = await postJson('/admin/sectors', {
+    hallId: 2,
+    name: 'Új szektor',
+    rowFrom: 2,
+    rowTo: 3,
+    priceCategory: 'premium',
+  });
+  assert.equal(response.status, 201);
+
+  const savedDatabase = JSON.parse(readFileSync(databasePath, 'utf8'));
+  const hallSectors = savedDatabase.sectors
+    .filter((sector) => sector.hallId === 2)
+    .sort((left, right) => left.rowFrom - right.rowFrom);
+  assert.deepEqual(
+    hallSectors.map(({ name, rowFrom, rowTo }) => ({ name, rowFrom, rowTo })),
+    [
+      { name: 'Kamara', rowFrom: 1, rowTo: 1 },
+      { name: 'Új szektor', rowFrom: 2, rowTo: 3 },
+      { name: 'Kamara', rowFrom: 4, rowTo: 4 },
+    ],
+  );
+  const remainingSector = hallSectors.find((sector) => sector.rowFrom === 4);
+  assert.ok(
+    savedDatabase.sectorPrices.some(
+      (price) => price.sectorId === remainingSector.id && price.amount === 2300,
+    ),
+  );
+});
+
 test('blocked seats stay unavailable to bookings and can be reopened', async () => {
   const seat = await findFreeSeat('A6');
   const blocked = await apiRequest(`/admin/screenings/1/seats/${seat.id}`, {

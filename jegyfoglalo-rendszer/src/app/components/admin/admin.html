@@ -158,8 +158,8 @@
       <div>
         <h4 class="font-bold">Szektorok és sorbeosztás</h4>
         <p class="text-xs text-[#444444]">
-          A nem lefedett sorok nem kínálnak eladható székeket. Egy sor egyszerre egy szektorhoz
-          tartozhat.
+          Az új szektorhoz megadott sorok automatikusan átkerülnek abból a meglévő szektorból,
+          amelyhez jelenleg tartoznak. A megmaradó sorok és árbeállítások megmaradnak.
         </p>
       </div>
       <form
@@ -169,6 +169,7 @@
         <label class="space-y-1 text-xs font-semibold">
           Terem
           <select class="admin-control" [(ngModel)]="sectorForm.hallId" name="sectorHall" required>
+            <option [ngValue]="0" disabled>Válasszon termet</option>
             @for (hall of dashboard()?.halls ?? []; track hall.id) {
               <option [ngValue]="hall.id">{{ hall.name }}</option>
             }
@@ -371,7 +372,7 @@
           </label>
           @if (movieForm.posterUrl) {
             <img
-              class="h-32 w-24 rounded border border-vigado-gray object-cover"
+              class="h-32 w-24 rounded border border-vigado-gray object-contain"
               [src]="movieForm.posterUrl"
               [alt]="movieForm.title + ' plakátja'"
             />
@@ -667,7 +668,10 @@
         <select class="admin-control" [(ngModel)]="screeningFilterId" name="screeningFilter">
           <option [ngValue]="0">Összes előadás</option>
           @for (screening of screenings(); track screening.id) {
-            <option [ngValue]="screening.id">{{ screening.title }}</option>
+            <option [ngValue]="screening.id">
+              {{ screening.title }} · {{ screening.startsAt | date: 'short' }} ·
+              {{ screening.venueName }} · {{ screening.hallName }}
+            </option>
           }
         </select>
       </label>

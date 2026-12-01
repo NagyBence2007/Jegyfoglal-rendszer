@@ -63,7 +63,13 @@ export class AdminComponent implements OnInit {
   protected venueForm = { name: '', city: '', address: '' };
   protected editingHallId = 0;
   protected hallForm = { venueId: 0, name: '', rows: 6, seatsPerRow: 8 };
-  protected sectorForm = { hallId: 0, name: '', rowFrom: 1, rowTo: 1, priceCategory: 'standard' };
+  protected sectorForm: {
+    hallId: number;
+    name: string;
+    rowFrom: number | null;
+    rowTo: number | null;
+    priceCategory: string;
+  } = { hallId: 0, name: '', rowFrom: null, rowTo: null, priceCategory: 'standard' };
   protected editingMovieId = 0;
   protected movieForm: Omit<AdminMovie, 'id'> = {
     title: '',

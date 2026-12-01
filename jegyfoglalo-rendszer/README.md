@@ -44,15 +44,22 @@ of at least 32 characters. The development server generates a temporary secret i
 which invalidates tokens when the server restarts.
 
 Online card purchases use Stripe Checkout. Set test-mode credentials in the server environment; never
-commit them or enter card details into this application:
+commit them or enter card details into this application. For local development, create a private
+environment file from the template:
 
 ```powershell
-$env:AUTH_TOKEN_SECRET = "<a random secret of at least 32 characters>"
-$env:STRIPE_SECRET_KEY = "sk_test_..."
-$env:STRIPE_WEBHOOK_SECRET = "whsec_..."
-$env:FRONTEND_ORIGIN = "http://localhost:4200"
+Copy-Item .env.example .env
+```
+
+Add your test-mode secret key to `.env` and keep the file private. Start Stripe CLI as described
+below, copy its webhook signing secret into `STRIPE_WEBHOOK_SECRET`, then start the app:
+
+```powershell
 npm start
 ```
+
+The API loads `.env` when it starts; restart the server after changing the file. On hosted servers,
+configure the same values as server environment variables instead.
 
 For local webhook delivery, start Stripe CLI in another terminal:
 

@@ -10,6 +10,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const serverDirectory = dirname(fileURLToPath(import.meta.url));
+const environmentFilePath = join(serverDirectory, '..', '.env');
+if (existsSync(environmentFilePath)) {
+  process.loadEnvFile(environmentFilePath);
+}
 const defaultDatabasePath = process.env.DATABASE_PATH
   ? resolve(process.env.DATABASE_PATH)
   : join(serverDirectory, 'db.json');
@@ -746,13 +750,6 @@ function createAdminEntity(database, collection, body) {
     if (rowFrom > rowTo) {
       fail('A kezdősor nem lehet nagyobb a zárósornál.');
     }
-    if (
-      database.sectors.some(
-        (sector) => sector.hallId === hallId && rowFrom <= sector.rowTo && rowTo >= sector.rowFrom,
-      )
-    ) {
-      fail('A megadott sorok már egy másik szektorhoz tartoznak.');
-    }
     const sector = {
       id,
       hallId,
@@ -762,6 +759,41 @@ function createAdminEntity(database, collection, body) {
       priceCategory: requiredText(body.priceCategory ?? 'standard', 'árkategória', 40),
     };
     database.sectors.push(sector);
+    const overlappingSectors = database.sectors.filter(
+      (item) =>
+        item.id !== sector.id &&
+        item.hallId === hallId &&
+        rowFrom <= item.rowTo &&
+        rowTo >= item.rowFrom,
+    );
+    for (const existing of overlappingSectors) {
+      const previousRowTo = existing.rowTo;
+      const hasRowsBefore = existing.rowFrom < rowFrom;
+      const hasRowsAfter = existing.rowTo > rowTo;
+      if (hasRowsBefore && hasRowsAfter) {
+        existing.rowTo = rowFrom - 1;
+        const remainingSector = {
+          ...existing,
+          id: nextId(database.sectors),
+          rowFrom: rowTo + 1,
+          rowTo: previousRowTo,
+        };
+        database.sectors.push(remainingSector);
+        const inheritedPrices = database.sectorPrices
+          .filter((price) => price.sectorId === existing.id)
+          .map((price) => ({ ...price, sectorId: remainingSector.id }));
+        database.sectorPrices.push(...inheritedPrices);
+      } else if (hasRowsBefore) {
+        existing.rowTo = rowFrom - 1;
+      } else if (hasRowsAfter) {
+        existing.rowFrom = rowTo + 1;
+      } else {
+        database.sectors = database.sectors.filter((item) => item.id !== existing.id);
+        database.sectorPrices = database.sectorPrices.filter(
+          (price) => price.sectorId !== existing.id,
+        );
+      }
+    }
     syncHallSeats(database, hall);
     return sector;
   }
